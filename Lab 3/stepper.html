@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quantity Stepper</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <header class="card-header">
+        <h1>Quantity Stepper</h1>
+        <p class="subtitle">Minimum order quantity is 1 item.</p>
+      </header>
+
+      <section class="stepper-box" aria-label="Item quantity selector">
+        <div class="stepper">
+          <button
+            id="decrement-btn"
+            type="button"
+            aria-label="Decrease quantity"
+            disabled
+          >
+            −
+          </button>
+          <output id="count" for="decrement-btn increment-btn">1</output>
+          <button
+            id="increment-btn"
+            type="button"
+            aria-label="Increase quantity"
+          >
+            +
+          </button>
+        </div>
+        <p id="status-msg" class="helper-text">At minimum quantity (1)</p>
+      </section>
+
+      <footer class="card-footer">
+        <a href="search.html">Next: Live Search →</a>
+      </footer>
+    </main>
+
+    <script src="stepper.js"></script>
+  </body>
+</html>

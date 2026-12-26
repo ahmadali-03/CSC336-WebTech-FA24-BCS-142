@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Product Search</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <header class="card-header">
+        <h1>Live Product Search</h1>
+        <p class="subtitle">Filter 10 products instantly as you type.</p>
+      </header>
+
+      <div class="input-wrapper">
+        <svg
+          class="icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search products (e.g., Mouse, SSD)..."
+          autocomplete="off"
+        />
+        <button id="clear-btn" type="button" aria-label="Clear search" hidden>
+          ✕
+        </button>
+      </div>
+
+      <p id="result-count" class="helper-text">Showing 10 of 10 products</p>
+      <ul id="product-list" aria-live="polite"></ul>
+
+      <footer class="card-footer">
+        <a href="stepper.html">← Stepper</a>
+        <a href="email.html">Next: Email Validator →</a>
+      </footer>
+    </main>
+
+    <script src="search.js"></script>
+  </body>
+</html>

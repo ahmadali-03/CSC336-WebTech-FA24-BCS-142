@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email Validator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <header class="card-header">
+        <h1>Email Validation</h1>
+        <p class="subtitle">
+          Real-time format check using a regular expression.
+        </p>
+      </header>
+
+      <label for="email-input" class="field-label">Email Address</label>
+      <div class="input-wrapper">
+        <svg
+          class="icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+          <path d="m22 7-10 6L2 7"></path>
+        </svg>
+        <input
+          type="email"
+          id="email-input"
+          placeholder="name@example.com"
+          autocomplete="off"
+          aria-describedby="feedback"
+        />
+      </div>
+
+      <p id="feedback" class="feedback" aria-live="polite"></p>
+      <p class="helper-text">Expected format: <code>user@domain.com</code></p>
+
+      <footer class="card-footer">
+        <a href="search.html">← Live Search</a>
+      </footer>
+    </main>
+
+    <script src="email.js"></script>
+  </body>
+</html>
