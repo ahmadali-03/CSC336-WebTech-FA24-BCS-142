@@ -1,0 +1,142 @@
+<%- include("partials/header") %>
+
+<!-- Product Detail -->
+<div class="container px-4 px-lg-5">
+  <div class="breadcrumb-text">
+    <a href="/">Home</a> <i class="bi bi-chevron-right"></i>
+    <a href="#"><%= product.category %></a> <i class="bi bi-chevron-right"></i>
+    <span><%= product.name %></span>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-4">
+      <img src="<%= product.image %>" alt="<%= product.name %>"
+           class="img-fluid w-100 img-detail" />
+    </div>
+
+    <div class="col-md-5 offset-md-1">
+      <div class="product-info-box">
+        <span class="new-badge">New</span>
+        <h4><%= product.category.toUpperCase() %></h4>
+        <h2><%= product.name %></h2>
+        <div class="price">Rs. <%= product.price.toFixed(2) %></div>
+
+        <!-- Stock status -->
+        <% if (product.stock > 0) { %>
+          <p class="stock-status in-stock">
+            <i class="bi bi-check-circle"></i> In stock (<%= product.stock %> available)
+          </p>
+        <% } else { %>
+          <p class="stock-status out-stock">
+            <i class="bi bi-x-circle"></i> Out of stock
+          </p>
+        <% } %>
+
+        <!-- Add to cart form with quantity -->
+        <% if (product.stock > 0) { %>
+          <form method="POST" action="/cart/add/<%= product._id %>" class="add-to-cart-form">
+            <input type="number" name="qty" value="1" min="1"
+                   max="<%= Math.min(Q, product.stock) %>" class="qty-input" />
+            <button type="submit" class="btn-add-cart">Add to cart</button>
+          </form>
+        <% } else { %>
+          <button type="button" class="btn-add-cart btn-disabled" disabled>Out of stock</button>
+        <% } %>
+
+        <div class="free-returns">
+          <i class="bi bi-check-lg"></i>
+          <span>Free returns and picked up at home</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Description quote -->
+<div class="quote-section">
+  <span class="quote-mark left">"</span>
+  <%= product.description %>
+  <span class="quote-mark right">"</span>
+</div>
+
+<!-- Product details section -->
+<div class="container px-4 px-lg-5">
+  <div class="row details-section">
+    <div class="col-md-6 mb-4">
+      <div class="details-title">
+        <span>Details and care</span>
+        <i class="bi bi-chevron-up"></i>
+      </div>
+      <div class="details-content">
+        <p><strong>DESCRIPTION :</strong> <%= product.description %></p>
+        <p><strong>CATEGORY :</strong> <%= product.category %></p>
+        <p><strong>STOCK :</strong> <%= product.stock %> unit(s) available</p>
+        <p><strong>SKU :</strong> <%= product._id %></p>
+      </div>
+    </div>
+    <div class="col-md-6 mb-4">
+      <div class="details-title">
+        <span>Delivery and returns</span>
+        <i class="bi bi-chevron-up"></i>
+      </div>
+      <div class="details-content">
+        <p class="delivery-heading">EXPRESS TO HOME</p>
+        <p>Rs. 200 · Free for orders of Rs. <%= T %> or more</p>
+        <br />
+        <p>Not for you?<br />Enjoy complimentary returns and at-home pickup within 30 days of purchase.</p>
+        <br />
+        <p><a href="#" class="details-link">View returns terms and conditions for this item</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom Features & Newsletter -->
+<div class="container px-4 px-lg-5">
+  <div class="row features top-border">
+    <div class="col-md-4 col-12 mb-3 mb-md-0">
+      <i class="bi bi-clock"></i>
+      <p>Express delivery</p>
+    </div>
+    <div class="col-md-4 col-12 mb-3 mb-md-0">
+      <i class="bi bi-arrow-return-left"></i>
+      <p>Returns always free</p>
+    </div>
+    <div class="col-md-4 col-12">
+      <i class="bi bi-chat"></i>
+      <p>Need help?</p>
+    </div>
+  </div>
+
+  <div class="row g-4 mt-2 mb-5">
+    <div class="col-lg-6">
+      <div class="newsletter-box">
+        <h3>Newsletter</h3>
+        <p>The best of 24S, delivered straight to your inbox: new arrivals, exclusives, special offers, sales, latest trends...</p>
+        <div class="newsletter-input-group">
+          <span><i class="bi bi-envelope"></i></span>
+          <input type="email" placeholder="email" />
+          <button type="button">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="app-box">
+        <img src="https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?q=80&w=300&auto=format&fit=crop"
+             alt="App Phone" class="app-phone-img" />
+        <div class="app-text-content">
+          <h2>The best of fashion<br /><em>at your fingertips</em><br />with the 24S App.</h2>
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.24s.com"
+               alt="QR Code" class="qr-code-img" />
+          <br />
+          <a href="#" class="app-store-btn mt-1">
+            <i class="bi bi-apple"></i>
+            <div>Download on the<br /><strong>App Store</strong></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include("partials/footer") %>
