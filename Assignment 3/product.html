@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product | 24S</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- =================================================== -->
+    <!-- SHARED TOP BAR — identical on index / product / cart -->
+    <!-- =================================================== -->
+    <div class="top-bar">
+      Get 15% off your first order. Code : 15FIRST |
+      <a href="index.html" class="link-white">Discover</a>
+    </div>
+
+    <!-- =================================================== -->
+    <!-- SHARED HEADER — identical on index / product / cart -->
+    <!-- =================================================== -->
+    <header>
+      <div class="container-fluid px-4">
+        <div class="row header-top align-items-center">
+          <div class="col-5 d-flex align-items-center">
+            <button
+              class="navbar-toggler border-0 d-lg-none me-3 toggler-clean"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#mainNav"
+              aria-label="Toggle navigation"
+            >
+              <i class="bi bi-list fs-2"></i>
+            </button>
+            <div class="search-box">
+              <i class="bi bi-search" title="Search"></i>
+              <input type="text" placeholder="Search" class="ms-2" />
+            </div>
+          </div>
+          <div class="col-2 text-center">
+            <a href="index.html" class="logo">24S</a>
+          </div>
+          <div class="col-5 d-flex justify-content-end align-items-center">
+            <div class="icons d-md-flex me-3 align-items-center">
+              <a href="#" title="Currency"
+                ><i class="bi bi-currency-euro"></i
+              ></a>
+              <a href="#" title="Account"><i class="bi bi-person"></i></a>
+              <a href="#" title="Wishlist"><i class="bi bi-heart"></i></a>
+              <a href="cart.html" class="cart-icon-link" title="Shopping bag">
+                <i class="bi bi-bag"></i>
+                <span id="cart-count" class="cart-badge d-none">0</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navbar populated from menu.json via js/menu.js -->
+        <div class="collapse d-lg-block" id="mainNav">
+          <ul class="nav-links list-unstyled" id="main-nav-list"></ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- PRODUCT DETAIL — populated from ?item=<slug> via js/products.js -->
+    <div class="container px-4 px-lg-5" id="product-detail-container">
+      <div class="breadcrumb-text">
+        <a href="index.html">Home</a> <i class="bi bi-chevron-right"></i>
+        <span>Product Detail</span>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-4">
+          <img
+            id="detail-image"
+            src=""
+            alt="Product Image"
+            class="img-fluid w-100 img-detail"
+          />
+        </div>
+
+        <div class="col-md-5 offset-md-1">
+          <div class="product-info-box">
+            <span class="new-badge">New</span>
+            <h4 id="detail-brand"></h4>
+            <h2 id="detail-name"></h2>
+            <div class="price" id="detail-price"></div>
+            <div class="color-options">
+              <span id="detail-color"></span><br />
+              <!-- Color circles populated dynamically from products.json -->
+              <div class="mt-2" id="detail-color-swatches"></div>
+            </div>
+
+            <!-- Size selector populated dynamically from products.json -->
+            <div class="mb-3">
+              <select
+                id="detail-size"
+                class="size-select"
+                aria-label="Choose your size"
+              >
+                <option value="">Choose your size</option>
+              </select>
+            </div>
+
+            <div class="add-to-cart-row">
+              <input
+                type="number"
+                id="detail-qty"
+                class="qty-input"
+                value="1"
+                min="1"
+                aria-label="Quantity"
+              />
+              <button
+                type="button"
+                id="detail-add-to-cart"
+                class="btn-add-cart"
+              >
+                Add to cart
+              </button>
+              <button type="button" class="btn-heart" title="Add to wishlist">
+                <i class="bi bi-heart"></i>
+              </button>
+            </div>
+
+            <div class="free-returns">
+              <i class="bi bi-check-lg"></i>
+              <span>Free returns and picked up at home</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUOTE / DESCRIPTION SECTION -->
+    <div class="quote-section">
+      <span class="quote-mark left">“</span>
+      <span id="detail-description"></span>
+      <span class="quote-mark right">”</span>
+    </div>
+
+    <!-- TRIMMED FOOTER (product.html shows fewer columns than index) -->
+    <footer>
+      <div class="container px-4 px-lg-5">
+        <div class="row">
+          <div class="col-lg-3 col-md-6 mb-4">
+            <h4 class="footer-heading">24S</h4>
+            <p class="footer-tagline">
+              24S is a proud member<br />of the luxury fashion group.
+            </p>
+          </div>
+          <div class="col-lg-2 col-md-6 mb-4">
+            <h6>Customer service</h6>
+            <ul>
+              <li><a href="#">Shipping and Returns</a></li>
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Contact Us</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-2 col-md-6 mb-4">
+            <h6>Payment methods</h6>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="payment-visa">
+                <i class="bi bi-credit-card-2-front"></i> VISA
+              </span>
+              <span class="payment-paypal">
+                <i class="bi bi-paypal"></i>
+              </span>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-6 mb-4">
+            <h6>24S</h6>
+            <ul>
+              <li><a href="#">Who are we?</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Terms & Conditions</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-12 mb-4">
+            <h6>Follow us</h6>
+            <div class="social-icons mt-2">
+              <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+              <a href="#" title="Twitter"><i class="bi bi-twitter-x"></i></a>
+              <a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">Legal notices - Cookies</div>
+    </footer>
+
+    <!-- =================================================== -->
+    <!-- SHARED SCRIPTS — same order on all 3 pages -->
+    <!-- =================================================== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/menu.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/products.js" defer></script>
+  </body>
+</html>
