@@ -1,0 +1,20 @@
+<%- include("layouts/header") %>
+
+<!-- Favorites page:
+     - Products rendered dynamically by /js/favorites.js
+     - Uses the same card layout as the homepage grids
+     - Header gap handled by CSS rule on main.container -->
+<main class="container px-4 px-lg-5 my-5">
+  <h1 class="bag-heading">YOUR FAVORITES</h1>
+
+  <!-- Shown when a logged-out user visits this page -->
+  <div id="fav-auth-warning" class="alert alert-warning d-none" role="alert">
+    Please <a href="/login" class="alert-link">sign in</a> or
+    <a href="/register" class="alert-link">create an account</a> to view your favorites.
+  </div>
+
+  <!-- Favorites grid populated by favorites.js -->
+  <div id="favorites-grid" class="row"></div>
+</main>
+
+<%- include("layouts/footer", { pageScripts: ["/js/favorites.js"] }) %>

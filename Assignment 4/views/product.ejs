@@ -1,0 +1,75 @@
+<%- include("layouts/header") %>
+
+<!-- PRODUCT DETAIL — populated via GET /api/products/:slug in /js/products.js -->
+<div
+  class="container px-4 px-lg-5"
+  id="product-detail-container"
+  data-slug="<%= slug %>"
+>
+  <div class="breadcrumb-text">
+    <a href="/">Home</a> <i class="bi bi-chevron-right"></i>
+    <span>Product Detail</span>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-4">
+      <img
+        id="detail-image"
+        src=""
+        alt="Product Image"
+        class="img-fluid w-100 img-detail"
+      />
+    </div>
+
+    <div class="col-md-5 offset-md-1">
+      <div class="product-info-box">
+        <span class="new-badge">New</span>
+        <h4 id="detail-brand"></h4>
+        <h2 id="detail-name"></h2>
+        <div class="price" id="detail-price"></div>
+
+        <div class="color-options">
+          <span id="detail-color"></span><br />
+          <div class="mt-2" id="detail-color-swatches"></div>
+        </div>
+
+        <div class="mb-3">
+          <select id="detail-size" class="size-select" aria-label="Choose your size">
+            <option value="">Choose your size</option>
+          </select>
+        </div>
+
+        <div class="add-to-cart-row">
+          <input
+            type="number"
+            id="detail-qty"
+            class="qty-input"
+            value="1"
+            min="1"
+            aria-label="Quantity"
+          />
+          <button type="button" id="detail-add-to-cart" class="btn-add-cart">
+            Add to cart
+          </button>
+          <button type="button" class="btn-heart" title="Add to wishlist">
+            <i class="bi bi-heart"></i>
+          </button>
+        </div>
+
+        <div class="free-returns">
+          <i class="bi bi-check-lg"></i>
+          <span>Free returns and picked up at home</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUOTE / DESCRIPTION SECTION -->
+<div class="quote-section">
+  <span class="quote-mark left">“</span>
+  <span id="detail-description"></span>
+  <span class="quote-mark right">”</span>
+</div>
+
+<%- include("layouts/footer", { pageScripts: ["/js/products.js"] }) %>

@@ -1,0 +1,110 @@
+<%- include("layouts/header") %>
+
+<main class="container bag-wrapper px-4 my-5">
+  <h1 class="bag-heading">YOUR SHOPPING BAG</h1>
+
+  <!-- Cart items rendered dynamically by /js/checkout.js -->
+  <div id="cart-items"></div>
+
+  <!-- Summary block -->
+  <div class="bag-summary">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <span class="small">Delivery cost</span>
+      <span class="small">Complimentary</span>
+    </div>
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <strong>Total</strong>
+        <span class="text-muted small">(incl. local taxes and delivery)</span>
+        <span id="cart-summary-count" class="text-muted small ms-2">0 items selected</span>
+      </div>
+      <strong id="cart-total" class="fs-6">€0.00</strong>
+    </div>
+
+    <div class="text-end mt-3">
+      <button type="button" id="clear-cart-btn" class="bag-text-btn d-none">
+        <i class="bi bi-trash"></i> <span>Remove all items</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Action row -->
+  <div class="bag-actions">
+    <a href="/" class="continue-link">Continue shopping</a>
+    <button
+      type="button"
+      class="btn-place-order"
+      data-bs-toggle="collapse"
+      data-bs-target="#checkout-collapse"
+      aria-expanded="false"
+      aria-controls="checkout-collapse"
+    >
+      Place order
+    </button>
+  </div>
+
+  <!-- Shown when a logged-out user tries to submit an order -->
+  <div id="order-auth-warning" class="alert alert-warning d-none mt-4" role="alert">
+    Please <a href="/login" class="alert-link">sign in</a> or
+    <a href="/register" class="alert-link">create an account</a> to place your order.
+  </div>
+
+  <!-- Shown after POST /api/orders returns 201 Created -->
+  <div id="order-success" class="alert alert-success d-none mt-4" role="alert"></div>
+
+  <!-- Collapsible checkout form -->
+  <div class="collapse mt-4" id="checkout-collapse">
+    <div class="p-4 border bg-light">
+      <h5 class="mb-3">Checkout Details</h5>
+      <form id="checkout-form" novalidate>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="checkout-name" class="form-label small fw-bold">Full Name</label>
+            <input type="text" class="form-control rounded-0" id="checkout-name" placeholder="Ahmad Ali Khan" />
+            <div id="name-error" class="invalid-feedback"></div>
+          </div>
+
+          <div class="col-md-6">
+            <label for="checkout-email" class="form-label small fw-bold">Email Address</label>
+            <input type="email" class="form-control rounded-0" id="checkout-email" placeholder="ahmad@gmail.com" />
+            <div id="email-error" class="invalid-feedback"></div>
+          </div>
+
+          <div class="col-md-6">
+            <label for="checkout-phone" class="form-label small fw-bold">Phone Number</label>
+            <input type="tel" class="form-control rounded-0" id="checkout-phone" placeholder="0300-1234567" />
+            <div id="phone-error" class="invalid-feedback"></div>
+          </div>
+
+          <div class="col-md-6">
+            <label for="checkout-address" class="form-label small fw-bold">Delivery Address</label>
+            <input type="text" class="form-control rounded-0" id="checkout-address" placeholder="House 12, Street 5, Lahore" />
+            <div id="address-error" class="invalid-feedback"></div>
+          </div>
+        </div>
+
+        <div class="text-end mt-4">
+          <button type="submit" class="btn-place-order">Confirm order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Features strip -->
+  <div class="row features top-border mt-5 pt-4">
+    <div class="col-md-4 col-12 mb-3 mb-md-0">
+      <i class="bi bi-clock"></i>
+      <p>Express delivery</p>
+    </div>
+    <div class="col-md-4 col-12 mb-3 mb-md-0">
+      <i class="bi bi-arrow-return-left"></i>
+      <p>Returns always free</p>
+    </div>
+    <div class="col-md-4 col-12">
+      <i class="bi bi-chat"></i>
+      <p>Need help?</p>
+    </div>
+  </div>
+</main>
+
+<%- include("layouts/footer", { pageScripts: ["/js/checkout.js"] }) %>

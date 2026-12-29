@@ -1,0 +1,76 @@
+<%- include("layouts/header") %>
+
+<!-- auth-container class replaces inline style="max-width: 460px" -->
+<main class="container my-5 auth-container">
+  <div class="p-4 p-md-5 border bg-white">
+    <h1 class="h4 text-uppercase fw-bold mb-2">Create Account</h1>
+    <p class="text-muted small mb-4">
+      Join 24S for faster checkout and order tracking.
+    </p>
+
+    <!-- Filled by auth.js on failed registration -->
+    <div
+      id="register-error"
+      class="alert alert-danger d-none small"
+      role="alert"
+    ></div>
+
+    <form id="register-form" novalidate>
+      <div class="mb-3">
+        <label for="register-name" class="form-label small fw-bold"
+          >Full Name</label
+        >
+        <input
+          type="text"
+          id="register-name"
+          class="form-control rounded-0"
+          placeholder="Ahmad Ali Khan"
+          required
+        />
+      </div>
+
+      <div class="mb-3">
+        <label for="register-email" class="form-label small fw-bold"
+          >Email Address</label
+        >
+        <input
+          type="email"
+          id="register-email"
+          class="form-control rounded-0"
+          placeholder="ahmad@gmail.com"
+          required
+        />
+      </div>
+
+      <div class="mb-4">
+        <label for="register-password" class="form-label small fw-bold"
+          >Password</label
+        >
+        <input
+          type="password"
+          id="register-password"
+          class="form-control rounded-0"
+          placeholder="Min 8 chars, A-Z, a-z, and symbol (!@#$%^&*?_~)"
+          minlength="8"
+          required
+        />
+        <div class="form-text small">
+          Must include uppercase, lowercase, and a safe symbol (<code
+            >! @ # $ % ^ &amp; * ? _ ~</code
+          >).
+        </div>
+      </div>
+
+      <button type="submit" class="btn-place-order w-100">
+        Create Account
+      </button>
+    </form>
+
+    <p class="text-center small text-muted mt-4 mb-0">
+      Already have an account?
+      <a href="/login" class="text-dark text-decoration-underline">Sign in</a>
+    </p>
+  </div>
+</main>
+
+<%- include("layouts/footer") %>

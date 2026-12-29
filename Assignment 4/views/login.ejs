@@ -1,0 +1,57 @@
+<%- include("layouts/header") %>
+
+<!-- auth-container class replaces inline style="max-width: 460px" -->
+<main class="container my-5 auth-container">
+  <div class="p-4 p-md-5 border bg-white">
+    <h1 class="h4 text-uppercase fw-bold mb-2">Sign In</h1>
+    <p class="text-muted small mb-4">
+      Access your 24S account to place orders.
+    </p>
+
+    <!-- Filled by auth.js on failed login -->
+    <div
+      id="login-error"
+      class="alert alert-danger d-none small"
+      role="alert"
+    ></div>
+
+    <form id="login-form" novalidate>
+      <div class="mb-3">
+        <label for="login-email" class="form-label small fw-bold"
+          >Email Address</label
+        >
+        <input
+          type="email"
+          id="login-email"
+          class="form-control rounded-0"
+          placeholder="ahmad@gmail.com"
+          required
+        />
+      </div>
+
+      <div class="mb-4">
+        <label for="login-password" class="form-label small fw-bold"
+          >Password</label
+        >
+        <input
+          type="password"
+          id="login-password"
+          class="form-control rounded-0"
+          placeholder="Enter your password"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn-place-order w-100">Sign In</button>
+    </form>
+
+    <p class="text-center small text-muted mt-4 mb-0">
+      Don't have an account?
+      <a href="/register" class="text-dark text-decoration-underline"
+        >Create one</a
+      >
+    </p>
+  </div>
+</main>
+
+<%- include("layouts/footer") %>

@@ -1,0 +1,97 @@
+[
+  {
+    "title": "The Gift Guide",
+    "columns": [
+      ["Gifts for Her", "Gifts for Him"],
+      ["Under €100", "Under €200"],
+      ["Luxury Gifts", "Beauty Gifts"],
+      ["Gift Cards", "View All"]
+    ]
+  },
+  {
+    "title": "Designers",
+    "columns": [
+      ["All brands", "New brands"],
+      ["Chloé", "Dior"],
+      ["Louis Vuitton", "Marni"],
+      ["Prada", "The Row"]
+    ]
+  },
+  {
+    "title": "New Arrivals",
+    "columns": [
+      ["New Today", "New This Week"],
+      ["The Fall Edit", "Winter 2026"],
+      ["Just Landed Bags", "New Shoes"],
+      ["Shop All New", "Trending Now"]
+    ]
+  },
+  {
+    "title": "Ready-to-wear",
+    "columns": [
+      ["Coats & Jackets", "Dresses"],
+      ["Knitwear", "Tops & Shirts"],
+      ["Trousers & Jeans", "Skirts"],
+      ["Suits", "Loungewear"]
+    ]
+  },
+  {
+    "title": "Shoes",
+    "columns": [
+      ["Boots", "Sneakers"],
+      ["Heels", "Flats"],
+      ["Sandals", "Mules"],
+      ["Loafers", "View All"]
+    ]
+  },
+  {
+    "title": "Bags",
+    "columns": [
+      ["Shoulder Bags", "Tote Bags"],
+      ["Crossbody Bags", "Clutches"],
+      ["Mini Bags", "Backpacks"],
+      ["Travel Bags", "View All"]
+    ]
+  },
+  {
+    "title": "Accessories",
+    "columns": [
+      ["Belts", "Hats & Gloves"],
+      ["Scarves", "Sunglasses"],
+      ["Wallets", "Tech Accessories"],
+      ["Homeware", "View All"]
+    ]
+  },
+  {
+    "title": "Jewelry",
+    "columns": [
+      ["Fine Jewelry", "Fashion Jewelry"],
+      ["Necklaces", "Earrings"],
+      ["Rings", "Bracelets"],
+      ["Watches", "View All"]
+    ]
+  },
+  {
+    "title": "Beauty",
+    "columns": [
+      ["Perfumes", "Makeup"],
+      ["Skincare", "Haircare"],
+      ["Bath & Body", "Candles"],
+      ["Gift Sets", "View All"]
+    ]
+  },
+  {
+    "title": "Ultimates",
+    "columns": [
+      ["The Iconic Bag", "The Classic Coat"],
+      ["Fine Watches", "High Jewelry"],
+      ["Rare Sneakers", "Vintage Finds"],
+      ["Collector's Items", "View All"]
+    ]
+  },
+  {
+    "title": "Sale",
+    "isSale": true,
+    "columns": []
+  }
+]
