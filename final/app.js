@@ -5,10 +5,18 @@ const flash = require("connect-flash");
 const mongoose = require("mongoose");
 const path = require("path");
 
+// Route modules
 const indexRoutes = require("./routes/index");
 const productRoutes = require("./routes/products");
 const cartRoutes = require("./routes/cart");
-const { Q, T } = require("./config/constants");
+
+// All custom middleware from one file
+const {
+  requestLogger,
+  localsMiddleware,
+  notFoundHandler,
+  errorHandler,
+} = require("./middleware");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -17,8 +25,6 @@ const PORT = process.env.PORT || 3000;
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 app.use(express.static(path.join(__dirname, "public")));
-
-// Parse HTML form bodies (needed for POST /cart/...)
 app.use(express.urlencoded({ extended: true }));
 
 // ---------- Session & flash ----------
@@ -27,52 +33,25 @@ app.use(
     secret: process.env.SESSION_SECRET || "dev_secret",
     resave: false,
     saveUninitialized: false,
-    cookie: {
-      httpOnly: true,
-      sameSite: "lax",
-      maxAge: 60 * 60 * 1000, // 1 hour
-    },
+    cookie: { httpOnly: true, sameSite: "lax", maxAge: 60 * 60 * 1000 },
   }),
 );
 app.use(flash());
 
-// ---------- Custom logger middleware (own — no morgan) ----------
-app.use((req, res, next) => {
-  const start = Date.now();
-  res.on("finish", () => {
-    console.log(
-      `${req.method} ${req.originalUrl} ${res.statusCode} ${Date.now() - start}ms`,
-    );
-  });
-  next();
-});
-
-// ---------- res.locals middleware — cart count + flash available in every view ----------
-app.use((req, res, next) => {
-  const cart = req.session.cart || [];
-  res.locals.cartCount = cart.reduce((sum, i) => sum + i.qty, 0);
-  res.locals.success = req.flash("success");
-  res.locals.error = req.flash("error");
-  res.locals.Q = Q;
-  res.locals.T = T;
-  next();
-});
+// ---------- Custom middleware (before route mounts) ----------
+app.use(requestLogger); // logs every request
+app.use(localsMiddleware); // cart count + flash for every view
 
 // ---------- Routes ----------
 app.use("/", indexRoutes);
 app.use("/products", productRoutes);
 app.use("/cart", cartRoutes);
 
-// ---------- 404 catch-all ----------
-app.use((req, res) => {
-  res.status(404).render("404", { title: "Not Found | 24S" });
-});
+// ---------- 404 catch-all (after all routes) ----------
+app.use(notFoundHandler);
 
-// ---------- 4-argument error handler (LAST) ----------
-app.use((err, req, res, next) => {
-  console.error("Error:", err.message);
-  res.status(500).render("500", { title: "Error | 24S" });
-});
+// ---------- Error handler (4-arg — registered LAST) ----------
+app.use(errorHandler);
 
 // ---------- Connect to MongoDB then start server ----------
 mongoose
